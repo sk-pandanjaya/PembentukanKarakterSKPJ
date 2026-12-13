@@ -17,3 +17,14 @@ C. JIKA URL APPS SCRIPT BERTUKAR
 
 D. JIKA PAPARAN KOSONG / LOG MASUK GAGAL DALAM APLIKASI
    Tekan butang bulat kecil (anak panah) di sudut kanan bawah untuk buka terus di pelayar.
+
+E. LENCANA "POWERED BY NETLIFY" MENUTUP MENU BAWAH
+   Dalam index.html, nilai RUANG_BAWAH = 60 memberi ruang kosong di bawah supaya lencana tidak menutup menu.
+   Jika anda pindah ke GitHub Pages atau Cloudflare Pages (tiada lencana), tukar RUANG_BAWAH kepada 0.
+   Selepas tukar fail, muat naik semula folder dan buka aplikasi sekali dengan internet supaya versi baharu diambil.
+
+F. SKRIN "MEMUATKAN..." TERSEKAT / LOG MASUK GAGAL
+   Aplikasi memberi isyarat siap kepada pembalut. Jika tiada isyarat dalam 9 saat, panduan muncul.
+   Tekan "Buka terus": telefon itu akan sentiasa membuka aplikasi terus (tanpa bingkai). Untuk kembali ke mod bingkai,
+   buka pautan pembalut dengan ?bingkai=1 di hujungnya.
+   Pastikan folder icons ikut dimuat naik: buka  <pautan-anda>/icons/icon-192.png  - gambar mesti terpapar.
