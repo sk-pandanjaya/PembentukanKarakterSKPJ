@@ -1,0 +1,19 @@
+ARAHAN PASANG PWA - Pelaporan Karakter KP2027 (SK Pandan Jaya)
+
+A. LETAK FAIL DI WEB (sekali sahaja, oleh GBK)
+   Letakkan SEMUA fail dalam folder ini (index.html, manifest.webmanifest, sw.js, folder icons)
+   di mana-mana hosting statik percuma yang menggunakan HTTPS, contohnya:
+   - Netlify Drop (app.netlify.com/drop): seret folder ke halaman tersebut.
+   - GitHub Pages atau Cloudflare Pages.
+   Anda akan dapat satu pautan, contoh https://karakter-pandanjaya.netlify.app
+
+B. EDARKAN PAUTAN ITU KEPADA GURU
+   Android (Chrome): buka pautan, tekan butang "Pasang" yang muncul, atau menu (tiga titik) > Pasang aplikasi.
+   iPhone/iPad (Safari): buka pautan, tekan Kongsi > Tambah ke Skrin Utama.
+   Guru perlu log masuk dengan akaun moe-dl pada kali pertama.
+
+C. JIKA URL APPS SCRIPT BERTUKAR
+   (contohnya selepas "New deployment", bukan "New version"), ubah APP_URL dalam index.html.
+
+D. JIKA PAPARAN KOSONG / LOG MASUK GAGAL DALAM APLIKASI
+   Tekan butang bulat kecil (anak panah) di sudut kanan bawah untuk buka terus di pelayar.

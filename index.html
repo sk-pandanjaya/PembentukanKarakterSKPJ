@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karakter KP2027 - SK Pandan Jaya</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b3a75">
+<link rel="icon" type="image/png" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Karakter KP2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  html,body{height:100%;margin:0;background:#0b3a75;font-family:'Segoe UI',Arial,sans-serif}
+  #app{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);
+       width:100%;height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border:0;background:#f1f3f6}
+  #splash{position:fixed;inset:0;z-index:5;background:#0b3a75;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+  #splash img{width:96px;height:96px}
+  #splash p{margin:0;font-size:.95rem;opacity:.9}
+  #splash small{opacity:.75}
+  #splash a{color:#ffd166}
+  #bar{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:10;display:none;background:#fff;color:#1f2933;
+       border-left:4px solid #c9a227;border-radius:3px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:.85rem}
+  #bar b{color:#082a56}
+  #bar .btn{display:inline-block;margin:8px 8px 0 0;padding:7px 14px;border:0;border-radius:3px;font:inherit;font-weight:600;cursor:pointer}
+  #pasang{background:#0b3a75;color:#fff}#tutup{background:#e8eef7;color:#0b3a75}
+  #terus{position:fixed;right:6px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:4;width:30px;height:30px;border-radius:50%;
+         background:rgba(11,58,117,.55);color:#fff;text-decoration:none;display:grid;place-items:center;font-size:.9rem}
+</style>
+</head>
+<body>
+<div id="splash">
+  <img src="icons/icon-192.png" alt="">
+  <p id="spTeks">Memuatkan Pelaporan Karakter KP2027...</p>
+  <small id="spNota" style="display:none">Memerlukan sambungan internet. Jika paparan tidak muncul, <a id="spPaut" href="#">buka terus</a>.</small>
+</div>
+
+<div id="bar" role="dialog" aria-label="Pasang aplikasi">
+  <div id="barTeks"></div>
+  <button type="button" class="btn" id="pasang" style="display:none">Pasang</button>
+  <button type="button" class="btn" id="tutup">Tutup</button>
+</div>
+
+<iframe id="app" title="Pelaporan Karakter KP2027" allow="camera; clipboard-write"></iframe>
+<a id="terus" href="#" title="Buka terus di pelayar" aria-label="Buka terus di pelayar">&#8599;</a>
+
+<script>
+  // Alamat web app Apps Script. Kalau awak buat deployment BAHARU (URL berubah), tukar di sini sahaja.
+  var APP_URL = 'https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbyWekyops0hpvDN2DRhVtgQH1mc7ammGtiH0fOAjec5nJWeLn9iF4eZc8BYNVo-ZYhZCg/exec';
+
+  var $ = function (i) { return document.getElementById(i); };
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var dp = null;
+  function simpan(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function baca(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  $('terus').href = APP_URL; $('terus').target = '_top';
+  $('spPaut').href = APP_URL; $('spPaut').target = '_top';
+
+  var fr = $('app');
+  fr.onload = function () { $('splash').style.display = 'none'; };
+  setTimeout(function () { $('spNota').style.display = 'block'; }, 6000);
+  if (navigator.onLine === false) {
+    $('spTeks').textContent = 'Tiada sambungan internet. Sila sambung dan cuba lagi.';
+    $('spNota').style.display = 'block';
+  } else { fr.src = APP_URL; }
+  addEventListener('online', function () { location.reload(); });
+
+  function bar(teks, butangPasang) {
+    if (standalone || baca('kp_bar_tutup') === '1') return;
+    $('barTeks').innerHTML = teks;
+    $('pasang').style.display = butangPasang ? 'inline-block' : 'none';
+    $('bar').style.display = 'block';
+  }
+  addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); dp = e;
+    bar('<b>Pasang aplikasi</b> pada telefon ini supaya boleh dibuka terus dari skrin utama.', true);
+  });
+  addEventListener('appinstalled', function () { $('bar').style.display = 'none'; });
+  $('pasang').onclick = function () {
+    if (!dp) return; dp.prompt();
+    dp.userChoice.then(function () { dp = null; $('bar').style.display = 'none'; });
+  };
+  $('tutup').onclick = function () { simpan('kp_bar_tutup', '1'); $('bar').style.display = 'none'; };
+  if (ios && !standalone) {
+    bar('<b>Pasang pada iPhone/iPad:</b> tekan butang Kongsi (petak dengan anak panah) dalam Safari, kemudian pilih <b>Tambah ke Skrin Utama</b>.', false);
+  }
+
+  if ('serviceWorker' in navigator) {
+    addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+</script>
+</body>
+</html>
