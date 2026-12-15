@@ -1,4 +1,5 @@
-ARAHAN PASANG PWA - Pelaporan Karakter KP2027 (SK Pandan Jaya)
+ARAHAN PASANG PWA - e-Lapor NADI SEDAYA (SK Pandan Jaya)
+Pembentukan Karakter KP2027 dan Mentor-Mentee
 
 A. LETAK FAIL DI WEB (sekali sahaja, oleh GBK)
    Letakkan SEMUA fail dalam folder ini (index.html, manifest.webmanifest, sw.js, folder icons)

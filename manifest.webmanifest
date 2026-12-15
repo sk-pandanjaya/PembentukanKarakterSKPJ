@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Pelaporan Karakter KP2027 - SK Pandan Jaya",
-  "short_name": "Karakter KP2027",
-  "description": "Pelaporan dan RPH Program Pembentukan Karakter KP2027, SK Pandan Jaya",
+  "name": "e-Lapor NADI SEDAYA - SK Pandan Jaya",
+  "short_name": "e-Lapor",
+  "description": "e-Lapor NADI SEDAYA (UBK SK Pandan Jaya): Pembentukan Karakter KP2027 dan Mentor-Mentee",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
