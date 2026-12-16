@@ -1,6 +1,6 @@
 // Service worker ringkas: simpan "cangkerang" aplikasi sahaja.
 // Data dan borang sentiasa dimuatkan dari Google (perlu internet).
-var V = 'kp2027-v4';
+var V = 'kp2027-v5';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
